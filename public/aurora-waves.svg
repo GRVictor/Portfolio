@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" fill="none">
+  <defs>
+    <linearGradient id="spectrum" x1="900" y1="0" x2="900" y2="710" gradientUnits="userSpaceOnUse"><stop stop-color="#ff9a38"/><stop offset=".12" stop-color="#f1db58"/><stop offset=".3" stop-color="#b6e268"/><stop offset=".48" stop-color="#5295ca"/><stop offset=".7" stop-color="#5746df"/><stop offset="1" stop-color="#254cc7" stop-opacity="0"/></linearGradient>
+    <linearGradient id="edge" x1="0" x2="1800" gradientUnits="userSpaceOnUse"><stop stop-color="#3434c4" stop-opacity="0"/><stop offset=".22" stop-color="#5865fc"/><stop offset=".46" stop-color="#c4ec82"/><stop offset=".56" stop-color="#ffb248"/><stop offset=".76" stop-color="#6951e6"/><stop offset="1" stop-color="#223ba3" stop-opacity="0"/></linearGradient>
+    <filter id="liquid" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="halo" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="46"/></filter>
+    <radialGradient id="warm"><stop stop-color="#ffb23f" stop-opacity=".9"/><stop offset=".45" stop-color="#c1d957" stop-opacity=".5"/><stop offset="1" stop-color="#bfd453" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="950" cy="-30" rx="420" ry="210" fill="url(#warm)" filter="url(#halo)"/>
+  <g filter="url(#halo)" stroke="url(#spectrum)" stroke-width="60" opacity=".62"><path d="M-160 490Q900-580 1960 490"/><path d="M90 450Q900-320 1710 450"/><path d="M300 390Q900-120 1500 390"/></g>
+  <g filter="url(#liquid)" stroke="url(#edge)" stroke-linecap="round">
+    <path d="M-130 510C250-190 1450-190 1930 510" stroke-width="35" opacity=".7"/>
+    <path d="M70 470C390-70 1370-70 1730 470" stroke-width="28" opacity=".9"/>
+    <path d="M250 420C500 60 1290 60 1550 420" stroke-width="24"/>
+    <path d="M420 365C640 150 1170 150 1380 365" stroke-width="20" opacity=".85"/>
+    <path d="M565 320C725 230 1070 230 1235 320" stroke-width="17" opacity=".72"/>
+    <path d="M690 295Q900 225 1110 295" stroke-width="13" opacity=".55"/>
+  </g>
+</svg>

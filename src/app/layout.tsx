@@ -47,9 +47,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} min-h-screen`}>
         <ThemeProvider>
+          <div className="aurora-background" aria-hidden="true" />
           <a className="sr-only z-[100] rounded-md bg-background p-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2" href="#main-content">
             Saltar al contenido
           </a>
