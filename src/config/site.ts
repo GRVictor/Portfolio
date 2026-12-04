@@ -16,8 +16,8 @@ export const personalInfo = {
 
 export const siteConfig = {
   title: `${personalInfo.brand} | ${personalInfo.role}`,
-  socialImage: new URL("/code-strokes-preview.jpg", personalInfo.siteUrl).href,
-  socialImageAlt: "Code Strokes - Software escalable para operaciones reales",
+  socialImage: new URL("/code-strokes-share-v2.jpg", personalInfo.siteUrl).href,
+  socialImageAlt: "Code Strokes · Victor García, Full-Stack Developer",
   description:
     "Full-Stack Developer especializado en aplicaciones empresariales, plataformas ERP, CRM y POS, APIs REST y automatización de procesos.",
   heroStatement:
