@@ -481,9 +481,15 @@ body::after {
 @media (max-width: 767px) {
   .aurora-background { background-size: 1000px auto; background-position: 52% -55px; }
   .dark .aurora-background { opacity: .65; }
+  /* Keep the mobile grain independent of the hero's composited layers. */
+  body::after { opacity: .04; mix-blend-mode: normal; }
+  .dark .hero-copy h1 { text-shadow: none; }
   .hero-art { min-height: 220px; }
-  .code-signal { inset: 0 45% 35px 0; }
-  .code-signal svg { width: 120px; height: 120px; }
+  .code-signal {
+    inset: 0 45% 35px 0;
+    background: radial-gradient(ellipse at center, #5679ec26, transparent 70%);
+  }
+  .code-signal svg { width: 120px; height: 120px; filter: none; }
   .code-signal span { font-size: 8px; letter-spacing: .08em; }
   .art-caption { display: none; }
   .art-sticker { right: 5px; bottom: 65px; font-size: 22px; width: 150px; padding: 16px; }
