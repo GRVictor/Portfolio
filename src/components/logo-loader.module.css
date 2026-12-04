@@ -1,0 +1,58 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #111315;
+  color: #edf1f3;
+  padding: 24px 16px 88px;
+  outline: none;
+}
+
+.lockup {
+  width: clamp(280px, 58vw, 620px);
+  max-width: 84vw;
+  max-height: calc(100dvh - 120px);
+  height: auto;
+  overflow: visible;
+}
+
+/* If hydration fails, the server-rendered cover must not trap the visitor. */
+.overlay:not([data-running]) {
+  animation: release-cover 8s step-end forwards;
+}
+
+@keyframes release-cover {
+  to { visibility: hidden; pointer-events: none; }
+}
+
+.controls {
+  position: absolute;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.controls button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #b3bbc6;
+  cursor: pointer;
+}
+
+.controls button:hover { color: #edf1f3; background: #202630; }
+.controls button:focus-visible { outline: 2px solid #8ba8ff; outline-offset: 3px; }
+
+@media (max-width: 500px) {
+  .lockup { width: 84vw; }
+  .controls { right: 12px; left: 12px; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay { display: none; }
+}

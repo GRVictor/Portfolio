@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
+import { LogoLoader } from "@/components/logo-loader";
 import { ThemeProvider } from "@/components/theme-provider";
 import { personalInfo, siteConfig } from "@/config/site";
 
@@ -50,13 +51,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="es" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} min-h-screen`}>
         <ThemeProvider>
+          <LogoLoader />
+          <noscript><style>{"#brand-loader { display: none !important; }"}</style></noscript>
+          <div id="portfolio-shell">
           <div className="aurora-background" aria-hidden="true" />
           <a className="sr-only z-[100] rounded-md bg-background p-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2" href="#main-content">
             Saltar al contenido
           </a>
           <Navbar />
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
+          </div>
         </ThemeProvider>
       </body>
     </html>

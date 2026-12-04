@@ -499,3 +499,21 @@ body::after {
 .identity-symbol { display: block; width: 1em; height: 1em; flex-shrink: 0; }
 .wordmark > span:first-child { display: inline-flex; align-items: center; }
 .code-signal > svg { opacity: .85; }
+
+/* Motion is armed only by the enhancement controller, never in server HTML. */
+.wrapped-home [data-reveal-pending] { opacity: 0; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-image img { transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+  .work-card:hover .work-image img { transform: scale(1.035); }
+  .work-copy h3 a { transition: color .25s ease; }
+  .work-copy h3 a:hover { color: var(--lilac); }
+  .about-poster .poster-star { transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+  .about-poster:hover .poster-star { transform: rotate(18deg); }
+  .hero-foot a { transition: color .2s ease, transform .25s ease; }
+  .hero-foot a:hover { color: var(--lilac); transform: translateY(-3px); }
+  .text-link { transition: text-decoration-color .25s ease, text-underline-offset .25s ease; }
+  .text-link:hover { text-underline-offset: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wrapped-home [data-reveal-pending] { opacity: 1 !important; }
+}
