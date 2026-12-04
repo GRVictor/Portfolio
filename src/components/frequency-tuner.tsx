@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
 import { AudioLines, Check, ExternalLink } from "lucide-react";
 import { spotifyActivity, spotifyProfile } from "@/data/spotify-activity";
 import styles from "./frequency-tuner.module.css";
@@ -95,6 +96,11 @@ export function FrequencyTuner() {
 }
 
 function SpotifyActivity() {
+  const { resolvedTheme } = useTheme();
+  return <SpotifyActivityCard key={resolvedTheme} light={resolvedTheme === "light"} />;
+}
+
+function SpotifyActivityCard({ light }: { light: boolean }) {
   const [unavailable, setUnavailable] = useState(false);
 
   return (
@@ -103,11 +109,11 @@ function SpotifyActivity() {
         <p className={styles.help} role="status">La actividad de Spotify no está disponible en este momento.</p>
       ) : (
         <picture className={styles.activity}>
-          <source media="(max-width: 560px)" srcSet={spotifyActivity(320)} />
+          <source media="(max-width: 560px)" srcSet={spotifyActivity(320, light)} />
           {/* The existing README widget is a live SVG from its provider. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={spotifyActivity(600)}
+            src={spotifyActivity(600, light)}
             alt="Actividad de Victor García en Spotify: pista en reproducción y canciones recientes"
             referrerPolicy="no-referrer"
             onError={() => setUnavailable(true)}
@@ -116,7 +122,7 @@ function SpotifyActivity() {
       )}
       <div className={styles.activityLinks}>
         <a href={spotifyProfile} target="_blank" rel="noreferrer">Ver perfil en Spotify <ExternalLink size={14} aria-hidden="true" /></a>
-        <a href={spotifyActivity(600)} target="_blank" rel="noreferrer">Abrir actividad <ExternalLink size={14} aria-hidden="true" /></a>
+        <a href={spotifyActivity(600, light)} target="_blank" rel="noreferrer">Abrir actividad <ExternalLink size={14} aria-hidden="true" /></a>
       </div>
     </>
   );
@@ -144,6 +150,17 @@ function SignalCanvas({ target, signal, accuracy, equalizer }: {
     let visible = true;
     let time = 0;
 
+    function readPalette(canvas: HTMLCanvasElement) {
+      const tokens = getComputedStyle(canvas);
+      return {
+        axis: tokens.getPropertyValue("--panel-axis").trim(),
+        reference: tokens.getPropertyValue("--panel-reference").trim(),
+        signal: tokens.getPropertyValue("--panel-signal").trim(),
+      };
+    }
+
+    let palette = readPalette(element);
+
     function paint(ctx: CanvasRenderingContext2D) {
       const inputs = current.current;
       ctx.clearRect(0, 0, width, height);
@@ -152,7 +169,7 @@ function SignalCanvas({ target, signal, accuracy, equalizer }: {
       if (inputs.equalizer) {
         const count = 30;
         const step = width / count;
-        ctx.fillStyle = "#c7e85b";
+        ctx.fillStyle = palette.signal;
         for (let i = 0; i < count; i++) {
           const strength = .14 + .56 * Math.abs(Math.sin(i * 1.7 + time) * Math.cos(i * .29 - time * .8));
           const bar = height * strength;
@@ -162,7 +179,7 @@ function SignalCanvas({ target, signal, accuracy, equalizer }: {
         ctx.globalAlpha = 1;
         return;
       }
-      ctx.strokeStyle = "#466087";
+      ctx.strokeStyle = palette.axis;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, center);
@@ -183,8 +200,10 @@ function SignalCanvas({ target, signal, accuracy, equalizer }: {
         ctx.stroke();
         ctx.setLineDash([]);
       }
-      if (inputs.target) wave(inputs.target, "#a4baff", 1.8, true);
-      wave(inputs.signal, `rgba(199, 232, 91, ${.45 + inputs.accuracy * .0055})`, 1.7 + inputs.accuracy * .013, false);
+      if (inputs.target) wave(inputs.target, palette.reference, 1.8, true);
+      ctx.globalAlpha = .45 + inputs.accuracy * .0055;
+      wave(inputs.signal, palette.signal, 1.7 + inputs.accuracy * .013, false);
+      ctx.globalAlpha = 1;
     }
 
     function refresh() {
@@ -214,6 +233,11 @@ function SignalCanvas({ target, signal, accuracy, equalizer }: {
     }
 
     const sizeObserver = new ResizeObserver(resize);
+    const themeObserver = new MutationObserver(() => {
+      palette = readPalette(element);
+      refresh();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     const viewObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       refresh();
@@ -227,6 +251,7 @@ function SignalCanvas({ target, signal, accuracy, equalizer }: {
     return () => {
       cancelAnimationFrame(frame);
       sizeObserver.disconnect();
+      themeObserver.disconnect();
       viewObserver.disconnect();
       element.removeEventListener("signal-update", refresh);
       motion.removeEventListener("change", refresh);

@@ -28,7 +28,7 @@ export function createPageMetadata({ title, description, path }: PageMetadataOpt
           width: 1200,
           height: 630,
           alt: siteConfig.socialImageAlt,
-          type: "image/png",
+          type: "image/jpeg",
         },
       ],
     },
