@@ -19,11 +19,11 @@ export const siteConfig = {
   socialImage: new URL("/code-strokes-share-v2.jpg", personalInfo.siteUrl).href,
   socialImageAlt: "Code Strokes · Victor García, Full-Stack Developer",
   description:
-    "Full-Stack Developer especializado en aplicaciones empresariales, plataformas ERP, CRM y POS, APIs REST y automatización de procesos.",
+    "Ingeniero de software full-stack. Desarrollo plataformas SaaS y aplicaciones empresariales multiplataforma con Flutter, Laravel y PostgreSQL.",
   heroStatement:
     "Desarrollo aplicaciones web y sistemas empresariales orientados a resolver procesos reales de negocio, desde la interfaz hasta la infraestructura.",
   about:
-    "Soy Ingeniero en Desarrollo y Gestión de Software y trabajo como Full-Stack Developer, desarrollando soluciones web empresariales de extremo a extremo. Mi experiencia se ha centrado en sistemas ERP, CRM y POS personalizados, trabajando en frontend, backend, bases de datos, APIs, arquitectura e infraestructura. Me interesa construir software que simplifique procesos y resuelva necesidades reales de negocio, mientras continúo ampliando mis conocimientos en desarrollo web moderno y arquitectura de software.",
+    "Soy Ingeniero en Desarrollo y Gestión de Software y curso la Maestría en Innovación Empresarial en la UDEMEX. Diseño y desarrollo aplicaciones multiplataforma y sistemas empresariales, desde la interfaz hasta la infraestructura. Mi trabajo incluye MonSync, una plataforma SaaS que permite operar sin conexión, y PARMEX, un prototipo de denuncias confidenciales.",
 } as const;
 
 export const navigation = [

@@ -3,66 +3,71 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     slug: "plataforma-empresarial-erp-crm-pos",
-    title: "Plataforma empresarial ERP / CRM / POS",
+    title: "MonSync — Plataforma SaaS ERP / CRM / POS",
     shortDescription:
-      "Sistema empresarial a medida para centralizar, digitalizar y automatizar procesos operativos de inventario, ventas, clientes y cotizaciones.",
+      "Plataforma de gestión para pymes mexicanas que reúne inventario, ventas, clientes y facturación CFDI 4.0, con operación sin conexión.",
     type: "Plataforma empresarial",
     year: "2024 - Actualidad",
-    stack: [
-      "Laravel",
-      "PHP",
-      "React",
-      "Angular",
-      "JavaScript",
-      "TypeScript",
-      "MySQL",
-      "APIs REST",
-      "Linux",
-      "DigitalOcean",
-      "Git",
-    ],
+    stack: ["Flutter", "Dart", "Riverpod", "Laravel", "PHP", "PostgreSQL", "SQLite", "Drift", "Sanctum", "Laravel Reverb", "WebSockets", "Docker", "DigitalOcean", "Caddy", "Stripe", "Finkok"],
     featured: true,
     image: "/projects/inventory.svg",
-    imageAlt: "Mockup visual neutro de la plataforma empresarial ERP, CRM y POS",
+    imageAlt: "Representación visual de un panel de gestión empresarial",
     imageIsMockup: true,
-    confidentialNote:
-      "El proyecto es software privado. La representación visual no contiene código, credenciales, datos de clientes, endpoints internos ni información confidencial de la empresa.",
+    confidentialNote: "La representación visual usa datos de ejemplo.",
     overview:
-      "Plataforma web empresarial desarrollada a medida para integrar funcionalidades ERP, CRM y POS y centralizar distintos procesos operativos de Tecnologías Plásticas Jorial.",
+      "Diseñé y desarrollé MonSync como un SaaS de gestión empresarial para pymes mexicanas. La aplicación para Windows fue probada y la versión web quedó preparada.",
     problem:
-      "La empresa necesitaba digitalizar y centralizar procesos relacionados con inventario, ventas, clientes, cotizaciones y otras operaciones internas que requerían una gestión más ágil y consistente.",
+      "Una pyme necesita gestionar ventas, inventario y clientes desde el mismo sistema y seguir trabajando cuando se interrumpe la conexión.",
     solution:
-      "Se diseñó e implementó una plataforma web bajo arquitectura MVC que reúne procesos empresariales en un solo sistema y permite automatizar operaciones recurrentes.",
+      "La aplicación registra operaciones en una base local y las sincroniza con el servidor al recuperar la conexión. Integra facturación electrónica, suscripciones y herramientas para el punto de venta.",
     architecture:
-      "La solución utiliza una arquitectura full-stack con base de datos MySQL y una capa de APIs REST diseñada para facilitar la integración, el crecimiento y la incorporación de nuevos módulos.",
+      "El cliente de Flutter separa dominio, aplicación, infraestructura y presentación. Usa SQLite y Drift para el almacenamiento local y una cola transaccional (Transactional Outbox) para sincronizar operaciones. La API REST usa Laravel, Sanctum y PostgreSQL.",
     impact: [
-      "Aproximadamente 35 módulos funcionales implementados.",
-      "Aproximadamente 50 endpoints REST desarrollados.",
-      "Reducción aproximada del 80% en tiempos operativos.",
-      "Disponibilidad reportada del sistema cercana al 90%.",
+      "17 módulos empresariales.",
+      "Más de 40 permisos granulares por rol y sucursal.",
+      "246 pruebas automatizadas entre la aplicación y el servidor.",
     ],
-    infrastructure:
-      "La infraestructura fue planeada y desplegada remotamente sobre un VPS utilizando DigitalOcean y entornos Linux.",
-    myRole:
-      "Como Full-Stack Developer, participo en frontend, backend, arquitectura, APIs, bases de datos, despliegue e infraestructura, además de decisiones técnicas relacionadas con la evolución de la plataforma.",
+    infrastructure: "Contenericé los servicios con Docker y preparé la infraestructura en DigitalOcean con Caddy.",
+    myRole: "Me encargué del diseño, la arquitectura, el desarrollo de la aplicación y la API, las integraciones, las pruebas y la preparación del despliegue.",
     features: [
-      "Administración de inventario",
-      "Gestión de ventas",
-      "Administración de clientes",
-      "Gestión de cotizaciones",
-      "Digitalización de procesos internos",
+      "Inventario, ventas, clientes y cotizaciones.",
+      "Facturación CFDI 4.0 mediante el PAC Finkok.",
+      "Suscripciones con Stripe Checkout y webhooks.",
+      "Comunicación en tiempo real con WebSockets y Laravel Reverb.",
+      "Impresión térmica en Windows e integración con lectores de códigos de barras.",
     ],
     technicalDecisions: [
-      "Arquitectura MVC para organizar las responsabilidades de la plataforma.",
-      "Capa de APIs REST preparada para integrar módulos futuros.",
-      "Infraestructura remota sobre VPS con DigitalOcean y Linux.",
+      "Sincronización idempotente y versionada para manejar reintentos sin duplicar operaciones.",
+      "Almacenamiento seguro, respaldos cifrados y auditoría de operaciones.",
+      "Firmas digitales Ed25519 y actualizaciones firmadas.",
     ],
     liveUrl: "https://app.monsync.com.mx",
-    gallery: [
-      {
-        src: "/projects/inventory.svg",
-        alt: "Mockup visual neutro del panel de gestión empresarial",
-      },
+  },
+  {
+    slug: "parmex",
+    title: "PARMEX — Denuncias confidenciales",
+    shortDescription:
+      "Prototipo de denuncias cifradas desde el navegador. Segundo lugar en el Datatón Anticorrupción 2026.",
+    type: "Prueba de concepto",
+    year: "2026",
+    stack: ["JavaScript", "Web Crypto API", "IndexedDB", "BroadcastChannel", "HTML5", "CSS3", "Node.js", "AES-GCM", "RSA-OAEP"],
+    featured: true,
+    image: "/projects/parmex.webp",
+    imageAlt: "Portada editorial de PARMEX",
+    overview:
+      "PARMEX explora un flujo para presentar y gestionar denuncias confidenciales. El prototipo se diseñó con vistas a una futura integración con el Sistema de Denuncias Públicas (S5) de la Plataforma Digital Nacional.",
+    solution:
+      "La persona denunciante puede presentar un expediente desde el navegador y consultar su estado con un folio y un código de acceso. El prototipo incluye un tablero de revisión para autoridades.",
+    architecture:
+      "La aplicación usa JavaScript modular, IndexedDB para persistencia local y BroadcastChannel para coordinar cambios entre pestañas. El contenido se cifra desde el navegador con Web Crypto API, AES-256-GCM y RSA-OAEP con SHA-256.",
+    features: [
+      "Seguimiento de expedientes mediante folio y código de acceso.",
+      "Limpieza de metadatos en imágenes para reducir la exposición de información personal.",
+      "Tablero para revisar y gestionar denuncias.",
+    ],
+    impact: [
+      "Segundo lugar en el Datatón Anticorrupción 2026 de la Plataforma Digital Nacional.",
+      "21 pruebas automatizadas en Node.js.",
     ],
   },
   {
@@ -98,7 +103,7 @@ export const projects: Project[] = [
     architecture:
       "La versión pública utiliza un front controller, router propio, controladores, vistas PHP y modelos Active Record sobre MySQL. La V2 adopta Laravel, Eloquent y Blade, con administración mediante Filament y assets procesados con Vite.",
     myRole:
-      "Desarrollo full-stack de la plataforma pública y de su evolución técnica, trabajando en interfaz, lógica de servidor, modelado de datos, administración de contenido, búsqueda y flujo de assets.",
+      "Diseñé y desarrollé el sitio corporativo, desde el catálogo y sus interfaces hasta el buscador y el panel de administración.",
     versions: [
       {
         name: "Versión pública",
@@ -117,7 +122,7 @@ export const projects: Project[] = [
     ],
     features: [
       "Catálogo paginado y fichas individuales de producto",
-      "Buscador por información y especificaciones de producto",
+      "Buscador por nombre, medida y calibre",
       "Blog corporativo con publicaciones administrables",
       "Panel propio para gestionar productos y entradas",
       "Formulario de contacto con validación y envío mediante SMTP",

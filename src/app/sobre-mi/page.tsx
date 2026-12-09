@@ -1,5 +1,6 @@
 import { BookOpen, BriefcaseBusiness, MapPin } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { ExperienceItem } from "@/components/experience-item";
 import { PageIntro } from "@/components/page-intro";
@@ -12,7 +13,7 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Sobre mí",
-  description: `${personalInfo.name}, ${personalInfo.role} con experiencia en aplicaciones empresariales, ERP, CRM, POS y APIs REST.`,
+  description: `${personalInfo.name}, ingeniero de software full-stack y estudiante de la Maestría en Innovación Empresarial.`,
   path: "/sobre-mi",
 });
 
@@ -38,7 +39,7 @@ export default function AboutPage() {
           </Card>
           <Card>
             <CardHeader><BookOpen className="size-4 text-muted-foreground" /><CardTitle className="pt-2 text-sm">Enfoque actual</CardTitle></CardHeader>
-            <CardContent className="text-sm text-muted-foreground">Desarrollo web moderno y arquitectura de software</CardContent>
+            <CardContent className="text-sm text-muted-foreground">Desarrollo multiplataforma y arquitectura de software</CardContent>
           </Card>
         </div>
       </section>
@@ -56,16 +57,28 @@ export default function AboutPage() {
 
       <section className="border-t bg-muted/25">
         <div className="container-shell section-spacing grid gap-12 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
-          <SectionHeader description="Formación académica en desarrollo y gestión de software." eyebrow="Formación" title="Educación" />
+          <SectionHeader eyebrow="Formación" title="Educación y reconocimientos" />
           <div className="space-y-4">
             {education.map((item) => (
               <Card key={`${item.institution}-${item.program}`}>
                 <CardHeader>
                   <CardTitle className="text-lg">{item.program}</CardTitle>
-                  <p className="text-sm text-muted-foreground">{item.institution} / {item.period}</p>
+                  <p className="text-sm text-muted-foreground">{item.institution} · {item.period}</p>
                 </CardHeader>
               </Card>
             ))}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Google Cloud Engineer</CardTitle>
+                <p className="text-sm text-muted-foreground">Programa MexIA · Formación concluida en 2026</p>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Segundo lugar en el Datatón Anticorrupción 2026</CardTitle>
+                <p className="text-sm text-muted-foreground">Plataforma Digital Nacional · <Link className="underline underline-offset-4" href="/proyectos/parmex">Ver caso de estudio de PARMEX</Link></p>
+              </CardHeader>
+            </Card>
           </div>
         </div>
       </section>

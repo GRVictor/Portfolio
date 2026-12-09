@@ -3,21 +3,18 @@ import type { Education, Experience, Language } from "@/types";
 export const experiences: Experience[] = [
   {
     company: "Tecnologías Plásticas Jorial",
-    role: "Full-Stack Developer",
+    role: "Full-Stack Software Engineer",
     startDate: "2024",
     endDate: "Actualidad",
     description:
-      "Responsable del desarrollo y evolución de la primera plataforma web corporativa de la empresa, así como del diseño e implementación de sistemas empresariales personalizados para distintos procesos operativos.",
+      "Diseño y desarrollo MonSync, una plataforma de gestión empresarial multiplataforma, y el sitio corporativo de Jorial, que reúne su catálogo, blog y canales de contacto.",
     achievements: [
-      "Desarrollo de aproximadamente 35 módulos funcionales bajo arquitectura MVC.",
-      "Diseño e implementación de una plataforma empresarial ERP, CRM y POS a medida para inventario, ventas, clientes, cotizaciones y procesos internos.",
-      "Digitalización y automatización de operaciones, con una reducción aproximada del 80% en tiempos operativos.",
-      "Diseño de APIs REST escalables con aproximadamente 50 endpoints y capacidad para integrar módulos futuros.",
-      "Planeación y despliegue remoto de infraestructura sobre VPS con DigitalOcean y Linux.",
-      "Participación en decisiones de arquitectura y liderazgo técnico en la evolución tecnológica interna de la empresa.",
-      "Disponibilidad reportada del sistema cercana al 90%.",
+      "Desarrollo de 17 módulos de MonSync con Flutter, Dart y Riverpod, con operación sin conexión y sincronización de datos.",
+      "Desarrollo del backend con Laravel y PostgreSQL e integración de facturación CFDI 4.0, pagos y suscripciones.",
+      "Implementación de 246 pruebas automatizadas entre la aplicación y el servidor.",
+      "Diseño y desarrollo del sitio corporativo de Jorial, incluido el catálogo con buscador, fichas de producto y blog.",
     ],
-    technologies: ["Laravel", "React", "Angular", "MySQL", "APIs REST", "Linux", "DigitalOcean"],
+    technologies: ["Flutter", "Dart", "Riverpod", "Laravel", "PostgreSQL", "SQLite", "Docker", "DigitalOcean"],
   },
   {
     company: "Tecnologías Plásticas Jorial",
@@ -37,6 +34,11 @@ export const experiences: Experience[] = [
 
 export const education: Education[] = [
   {
+    institution: "Universidad Digital del Estado de México (UDEMEX)",
+    program: "Maestría en Innovación Empresarial",
+    period: "En curso",
+  },
+  {
     institution: "Universidad Tecnológica del Valle de Toluca",
     program: "Ingeniería en Desarrollo y Gestión de Software",
     period: "2024",
@@ -52,7 +54,7 @@ export const education: Education[] = [
 
 export const languages: Language[] = [
   { name: "Español", level: "Nativo" },
-  { name: "Inglés", level: "Intermedio - B2", reference: "Referencia TOEFL / ITP" },
+  { name: "Inglés", level: "Intermedio (B2)" },
 ];
 
 export const professionalStrengths = [

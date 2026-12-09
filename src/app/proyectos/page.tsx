@@ -22,7 +22,7 @@ export default function ProjectsPage() {
         title="Software explicado más allá de la interfaz."
       />
       <section className="container-shell pb-20 sm:pb-24">
-        <h2 className="sr-only">Proyecto profesional destacado</h2>
+        <h2 className="sr-only">Proyectos destacados</h2>
         <ProjectGrid projects={featuredProjects} />
       </section>
       <section className="border-t bg-muted/25">
