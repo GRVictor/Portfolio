@@ -48,6 +48,7 @@ export interface Project {
   learnings?: string[];
   gallery?: { src: string; alt: string }[];
   liveUrl?: string;
+  productUrl?: string;
   repositoryUrl?: string;
 }
 

@@ -80,9 +80,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{project.shortDescription}</p>
           </div>
           <div className="flex flex-wrap gap-3">
+            {project.productUrl ? (
+              <Button asChild variant="outline">
+                <a href={project.productUrl} rel="noreferrer" target="_blank">Sitio oficial <ArrowUpRight /></a>
+              </Button>
+            ) : null}
             {project.liveUrl ? (
               <Button asChild>
-                <a href={project.liveUrl} rel="noreferrer" target="_blank">Ver aplicación <ArrowUpRight /></a>
+                <a href={project.liveUrl} rel="noreferrer" target="_blank">Abrir aplicación <ArrowUpRight /></a>
               </Button>
             ) : null}
             {project.repositoryUrl ? (

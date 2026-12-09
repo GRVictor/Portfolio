@@ -3,9 +3,9 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     slug: "plataforma-empresarial-erp-crm-pos",
-    title: "MonSync — Plataforma SaaS ERP / CRM / POS",
+    title: "Monsync — Punto de venta e inventario",
     shortDescription:
-      "Plataforma de gestión para pymes mexicanas que reúne inventario, ventas, clientes y facturación CFDI 4.0, con operación sin conexión.",
+      "Punto de venta para negocios mexicanos que reúne caja, inventario por sucursal, crédito a clientes y facturación CFDI 4.0. Permite seguir cobrando sin conexión.",
     type: "Plataforma empresarial",
     year: "2024 - Actualidad",
     stack: ["Flutter", "Dart", "Riverpod", "Laravel", "PHP", "PostgreSQL", "SQLite", "Drift", "Sanctum", "Laravel Reverb", "WebSockets", "Docker", "DigitalOcean", "Caddy", "Stripe", "Finkok"],
@@ -15,7 +15,7 @@ export const projects: Project[] = [
     imageIsMockup: true,
     confidentialNote: "La representación visual usa datos de ejemplo.",
     overview:
-      "Diseñé y desarrollé MonSync como un SaaS de gestión empresarial para pymes mexicanas. La aplicación para Windows fue probada y la versión web quedó preparada.",
+      "Diseñé y desarrollé Monsync como una plataforma SaaS para operar el punto de venta. Está disponible para Windows y desde el navegador. Su sitio oficial presenta las funciones, los planes y las opciones para empezar.",
     problem:
       "Una pyme necesita gestionar ventas, inventario y clientes desde el mismo sistema y seguir trabajando cuando se interrumpe la conexión.",
     solution:
@@ -30,8 +30,11 @@ export const projects: Project[] = [
     infrastructure: "Contenericé los servicios con Docker y preparé la infraestructura en DigitalOcean con Caddy.",
     myRole: "Me encargué del diseño, la arquitectura, el desarrollo de la aplicación y la API, las integraciones, las pruebas y la preparación del despliegue.",
     features: [
-      "Inventario, ventas, clientes y cotizaciones.",
+      "Ventas y cortes de caja, con inventario por sucursal que se actualiza con cada venta.",
+      "Crédito a clientes y permisos para cajeros, vendedores y encargados.",
       "Facturación CFDI 4.0 mediante el PAC Finkok.",
+      "Factura global mensual automática y autofacturación con el código del ticket.",
+      "Funciones según el giro, como mesas y cocina para restaurantes u órdenes de servicio para talleres.",
       "Suscripciones con Stripe Checkout y webhooks.",
       "Comunicación en tiempo real con WebSockets y Laravel Reverb.",
       "Impresión térmica en Windows e integración con lectores de códigos de barras.",
@@ -41,7 +44,8 @@ export const projects: Project[] = [
       "Almacenamiento seguro, respaldos cifrados y auditoría de operaciones.",
       "Firmas digitales Ed25519 y actualizaciones firmadas.",
     ],
-    liveUrl: "https://app.monsync.com.mx",
+    productUrl: "https://monsync.com.mx/",
+    liveUrl: "https://app.monsync.com.mx/",
   },
   {
     slug: "parmex",

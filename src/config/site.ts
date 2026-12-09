@@ -23,7 +23,7 @@ export const siteConfig = {
   heroStatement:
     "Desarrollo aplicaciones web y sistemas empresariales orientados a resolver procesos reales de negocio, desde la interfaz hasta la infraestructura.",
   about:
-    "Soy Ingeniero en Desarrollo y Gestión de Software y curso la Maestría en Innovación Empresarial en la UDEMEX. Diseño y desarrollo aplicaciones multiplataforma y sistemas empresariales, desde la interfaz hasta la infraestructura. Mi trabajo incluye MonSync, una plataforma SaaS que permite operar sin conexión, y PARMEX, un prototipo de denuncias confidenciales.",
+    "Soy Ingeniero en Desarrollo y Gestión de Software y curso la Maestría en Innovación Empresarial en la UDEMEX. Diseño y desarrollo aplicaciones multiplataforma y sistemas empresariales, desde la interfaz hasta la infraestructura. Mi trabajo incluye Monsync, una plataforma SaaS que permite operar sin conexión, y PARMEX, un prototipo de denuncias confidenciales.",
 } as const;
 
 export const navigation = [

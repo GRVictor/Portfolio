@@ -22,21 +22,20 @@ Actualmente trabajo en **Tecnologías Plásticas Jorial**, donde participo en el
 
 ## Proyecto principal
 
-### Plataforma empresarial ERP / CRM / POS
+### Monsync — Punto de venta e inventario
 
-Sistema desarrollado a medida para centralizar, digitalizar y automatizar procesos relacionados con inventario, ventas, clientes, cotizaciones y operaciones internas.
+Punto de venta para negocios mexicanos que reúne caja, inventario por sucursal, crédito a clientes y facturación CFDI 4.0. La aplicación está disponible en Windows y en el navegador.
 
-| Alcance | Resultado reportado |
+| Alcance | Implementación |
 | --- | --- |
-| Plataforma | Aproximadamente 35 módulos funcionales |
-| Integración | Aproximadamente 50 endpoints REST |
-| Operación | Reducción aproximada del 80% en tiempos operativos |
-| Infraestructura | VPS sobre DigitalOcean y Linux |
-| Arquitectura | MVC, MySQL y APIs REST preparadas para nuevos módulos |
+| Plataforma | 17 módulos empresariales |
+| Operación | Ventas sin conexión con sincronización posterior |
+| Arquitectura | Flutter con SQLite y Drift, API REST con Laravel y PostgreSQL |
+| Pruebas | 246 pruebas automatizadas entre aplicación y servidor |
 
 El sistema es software privado. Este repositorio no contiene código, credenciales, endpoints internos, información de clientes ni datos confidenciales de la empresa.
 
-[Consultar el caso de estudio](https://codestrokes.tech/proyectos/plataforma-empresarial-erp-crm-pos) · [Visitar plataforma](https://app.monsync.com.mx)
+[Consultar el caso de estudio](https://codestrokes.tech/proyectos/plataforma-empresarial-erp-crm-pos) · [Sitio oficial](https://monsync.com.mx/) · [Abrir aplicación](https://app.monsync.com.mx/)
 
 ### Sitio corporativo y catálogo Jorial
 
