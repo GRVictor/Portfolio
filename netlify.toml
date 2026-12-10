@@ -3,3 +3,9 @@
 
 [functions."spotify-playback"]
   schedule = "* * * * *"
+
+[[redirects]]
+  from = "/api/spotify/activity"
+  to = "/.netlify/functions/spotify-activity"
+  status = 200
+  force = true
