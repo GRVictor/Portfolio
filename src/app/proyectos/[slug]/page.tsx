@@ -143,9 +143,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </DetailSection>
         ) : null}
-        <DetailSection title="Stack tecnológico">
+        {project.stack.length ? <DetailSection title="Stack tecnológico">
           <div className="flex flex-wrap gap-2">{project.stack.map((item) => <TechBadge key={item}>{item}</TechBadge>)}</div>
-        </DetailSection>
+        </DetailSection> : null}
         {project.technicalDecisions?.length ? <DetailSection title="Decisiones técnicas"><BulletList items={project.technicalDecisions} /></DetailSection> : null}
         {project.challenges?.length ? <DetailSection title="Desafíos"><BulletList items={project.challenges} /></DetailSection> : null}
         {project.learnings?.length ? <DetailSection title="Aprendizajes"><BulletList items={project.learnings} /></DetailSection> : null}
@@ -157,9 +157,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <h2 className="mb-8 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">Galería</h2>
             <div className={project.gallery.length === 1 ? "grid gap-5" : "grid gap-5 md:grid-cols-2"}>
               {project.gallery.map((image) => (
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted" key={image.src + image.alt}>
-                  <Image alt={image.alt} className="object-cover" fill sizes="(max-width: 768px) 100vw, 50vw" src={image.src} />
-                </div>
+                <figure key={image.src + image.alt}>
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted">
+                    <Image alt={image.alt} className={image.caption ? "object-contain" : "object-cover"} fill sizes={project.gallery?.length === 1 ? "100vw" : "(max-width: 768px) 100vw, 50vw"} src={image.src} />
+                  </div>
+                  {image.caption ? <figcaption className="mt-3 text-sm text-muted-foreground">{image.caption}</figcaption> : null}
+                </figure>
               ))}
             </div>
           </div>

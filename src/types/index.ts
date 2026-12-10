@@ -46,7 +46,7 @@ export interface Project {
   technicalDecisions?: string[];
   challenges?: string[];
   learnings?: string[];
-  gallery?: { src: string; alt: string }[];
+  gallery?: { src: string; alt: string; caption?: string }[];
   liveUrl?: string;
   productUrl?: string;
   repositoryUrl?: string;

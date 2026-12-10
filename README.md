@@ -26,22 +26,15 @@ Actualmente trabajo en **Tecnologías Plásticas Jorial**, donde participo en el
 
 Punto de venta para negocios mexicanos que reúne caja, inventario por sucursal, crédito a clientes y facturación CFDI 4.0. La aplicación está disponible en Windows y en el navegador.
 
-| Alcance | Implementación |
-| --- | --- |
-| Plataforma | 17 módulos empresariales |
-| Operación | Ventas sin conexión con sincronización posterior |
-| Arquitectura | Flutter con SQLite y Drift, API REST con Laravel y PostgreSQL |
-| Pruebas | 246 pruebas automatizadas entre aplicación y servidor |
-
-El sistema es software privado. Este repositorio no contiene código, credenciales, endpoints internos, información de clientes ni datos confidenciales de la empresa.
+El personal puede seguir cobrando y emitiendo tickets cuando se interrumpe la conexión. Las ventas se sincronizan cuando vuelve internet.
 
 [Consultar el caso de estudio](https://codestrokes.tech/proyectos/plataforma-empresarial-erp-crm-pos) · [Sitio oficial](https://monsync.com.mx/) · [Abrir aplicación](https://app.monsync.com.mx/)
 
-### Sitio corporativo y catálogo Jorial
+### JORIAL — Plataforma web y catálogo digital B2B
 
-Plataforma corporativa en producción con catálogo, búsqueda, blog y administración de contenido. La versión pública utiliza PHP, MySQL, JavaScript y Sass bajo una arquitectura MVC personalizada. El proyecto cuenta además con una V2 no publicada en Laravel y Filament para evolucionar la gestión del catálogo.
+Sitio corporativo en producción con más de 4,300 productos, búsqueda, filtros por categoría y fichas con presentaciones comerciales. Los compradores pueden reunir artículos y cantidades en una lista y solicitar una cotización sin crear una cuenta.
 
-`PHP` `Laravel` `MySQL` `JavaScript` `Sass` `Filament`
+`Next.js` `React` `TypeScript` `Tailwind CSS` `Laravel` `Filament`
 
 [Ver sitio](https://www.jorial.com.mx) · [Consultar el caso de estudio](https://codestrokes.tech/proyectos/sitio-corporativo-catalogo-jorial)
 

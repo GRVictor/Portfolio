@@ -19,7 +19,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       >
         <Image
           alt={project.imageAlt}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+          className="object-contain transition-transform duration-500 group-hover:scale-[1.025]"
           fill
           sizes="(max-width: 768px) 100vw, 55vw"
           src={project.image}
@@ -49,9 +49,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             </ul>
           ) : null}
         </CardHeader>
-        <CardContent className="flex flex-wrap gap-2">
+        {project.stack.length ? <CardContent className="flex flex-wrap gap-2">
           {project.stack.slice(0, 7).map((item) => <TechBadge key={item}>{item}</TechBadge>)}
-        </CardContent>
+        </CardContent> : null}
         <CardFooter className="relative z-10 mt-auto justify-between border-t pt-4">
           <Button asChild className="-ml-3" variant="ghost">
             <Link href={`/proyectos/${project.slug}`}>Ver caso de estudio <ArrowUpRight /></Link>

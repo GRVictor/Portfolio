@@ -8,41 +8,29 @@ export const projects: Project[] = [
       "Punto de venta para negocios mexicanos que reúne caja, inventario por sucursal, crédito a clientes y facturación CFDI 4.0. Permite seguir cobrando sin conexión.",
     type: "Plataforma empresarial",
     year: "2024 - Actualidad",
-    stack: ["Flutter", "Dart", "Riverpod", "Laravel", "PHP", "PostgreSQL", "SQLite", "Drift", "Sanctum", "Laravel Reverb", "WebSockets", "Docker", "DigitalOcean", "Caddy", "Stripe", "Finkok"],
+    stack: [],
     featured: true,
-    image: "/projects/inventory.svg",
-    imageAlt: "Representación visual de un panel de gestión empresarial",
-    imageIsMockup: true,
-    confidentialNote: "La representación visual usa datos de ejemplo.",
+    image: "/projects/monsync-landing.webp",
+    imageAlt: "Portada del sitio oficial de Monsync con una demostración de venta sin conexión",
     overview:
-      "Diseñé y desarrollé Monsync como una plataforma SaaS para operar el punto de venta. Está disponible para Windows y desde el navegador. Su sitio oficial presenta las funciones, los planes y las opciones para empezar.",
+      "Monsync es un punto de venta para negocios mexicanos, disponible en Windows y desde el navegador.",
     problem:
       "Una pyme necesita gestionar ventas, inventario y clientes desde el mismo sistema y seguir trabajando cuando se interrumpe la conexión.",
     solution:
-      "La aplicación registra operaciones en una base local y las sincroniza con el servidor al recuperar la conexión. Integra facturación electrónica, suscripciones y herramientas para el punto de venta.",
-    architecture:
-      "El cliente de Flutter separa dominio, aplicación, infraestructura y presentación. Usa SQLite y Drift para el almacenamiento local y una cola transaccional (Transactional Outbox) para sincronizar operaciones. La API REST usa Laravel, Sanctum y PostgreSQL.",
-    impact: [
-      "17 módulos empresariales.",
-      "Más de 40 permisos granulares por rol y sucursal.",
-      "246 pruebas automatizadas entre la aplicación y el servidor.",
-    ],
-    infrastructure: "Contenericé los servicios con Docker y preparé la infraestructura en DigitalOcean con Caddy.",
-    myRole: "Me encargué del diseño, la arquitectura, el desarrollo de la aplicación y la API, las integraciones, las pruebas y la preparación del despliegue.",
+      "El personal puede cobrar y emitir tickets durante un corte de internet. Al volver la conexión, las ventas se sincronizan entre cajas y sucursales.",
+    myRole: "Diseñé y desarrollé la aplicación, desde la experiencia de caja hasta las funciones de inventario y facturación.",
     features: [
       "Ventas y cortes de caja, con inventario por sucursal que se actualiza con cada venta.",
       "Crédito a clientes y permisos para cajeros, vendedores y encargados.",
-      "Facturación CFDI 4.0 mediante el PAC Finkok.",
-      "Factura global mensual automática y autofacturación con el código del ticket.",
-      "Funciones según el giro, como mesas y cocina para restaurantes u órdenes de servicio para talleres.",
-      "Suscripciones con Stripe Checkout y webhooks.",
-      "Comunicación en tiempo real con WebSockets y Laravel Reverb.",
-      "Impresión térmica en Windows e integración con lectores de códigos de barras.",
+      "Facturación CFDI 4.0, con factura global mensual y autofacturación desde el ticket.",
+      "Funciones por giro, como comandas para restaurantes y órdenes de servicio para talleres.",
     ],
-    technicalDecisions: [
-      "Sincronización idempotente y versionada para manejar reintentos sin duplicar operaciones.",
-      "Almacenamiento seguro, respaldos cifrados y auditoría de operaciones.",
-      "Firmas digitales Ed25519 y actualizaciones firmadas.",
+    gallery: [
+      {
+        src: "/projects/monsync-app.webp",
+        alt: "Pantalla pública de bienvenida de la aplicación web de Monsync",
+        caption: "Pantalla de bienvenida de la aplicación web",
+      },
     ],
     productUrl: "https://monsync.com.mx/",
     liveUrl: "https://app.monsync.com.mx/",
@@ -76,75 +64,44 @@ export const projects: Project[] = [
   },
   {
     slug: "sitio-corporativo-catalogo-jorial",
-    title: "Sitio corporativo y catálogo Jorial",
+    title: "JORIAL — Plataforma web y catálogo digital B2B",
     shortDescription:
-      "Plataforma corporativa con catálogo de productos, buscador, blog y administración de contenido, actualmente en evolución hacia Laravel.",
+      "Sitio corporativo para explorar más de 4,300 productos, consultar sus presentaciones y preparar solicitudes de cotización sin crear una cuenta.",
     type: "Sitio corporativo",
     year: "2024 - Actualidad",
-    stack: [
-      "PHP",
-      "Laravel",
-      "MySQL",
-      "JavaScript",
-      "Sass",
-      "Blade",
-      "Tailwind CSS",
-      "Filament",
-      "Gulp",
-      "Vite",
-    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "Filament"],
     featured: false,
-    image: "/projects/jorial-corporate.webp",
-    imageAlt: "Página principal del sitio corporativo de Tecnologías Plásticas Jorial",
-    confidentialNote:
-      "La captura corresponde exclusivamente al sitio público. La V2 no ha sido publicada y este caso no expone configuración, credenciales, datos administrativos ni código privado.",
+    image: "/projects/jorial-home.webp",
+    imageAlt: "Portada del sitio de JORIAL con su presentación de empaques industriales",
     overview:
-      "Proyecto web corporativo desarrollado para Tecnologías Plásticas Jorial. La versión pública reúne presencia institucional, catálogo de productos, búsqueda, blog y canales de contacto dentro de una aplicación PHP renderizada en servidor.",
+      "La plataforma reúne la presencia corporativa de JORIAL, su catálogo digital de productos y un recorrido para solicitar cotizaciones para compras empresariales.",
     problem:
-      "El reto técnico fue concentrar contenido institucional y un catálogo consultable en una experiencia responsive, permitiendo además actualizar productos y publicaciones sin modificar directamente las vistas.",
+      "Quien compra insumos para un negocio necesita comparar presentaciones y consultar especificaciones antes de pedir una cotización de varios productos.",
     solution:
-      "La primera versión se construyó con una arquitectura MVC personalizada en PHP, persistencia MySQL y un panel propio para administrar productos y entradas. Actualmente existe una V2 no publicada que migra el núcleo del catálogo a Laravel y Filament.",
-    architecture:
-      "La versión pública utiliza un front controller, router propio, controladores, vistas PHP y modelos Active Record sobre MySQL. La V2 adopta Laravel, Eloquent y Blade, con administración mediante Filament y assets procesados con Vite.",
-    myRole:
-      "Diseñé y desarrollé el sitio corporativo, desde el catálogo y sus interfaces hasta el buscador y el panel de administración.",
-    versions: [
-      {
-        name: "Versión pública",
-        status: "En producción",
-        description:
-          "Aplicación PHP server-rendered con arquitectura MVC personalizada, catálogo paginado, búsqueda, blog, contacto y administración propia de productos y entradas.",
-        stack: ["PHP", "MySQL", "JavaScript", "Sass", "Gulp"],
-      },
-      {
-        name: "V2 Laravel",
-        status: "En desarrollo / no publicada",
-        description:
-          "Evolución del catálogo con modelos Eloquent, categorías jerárquicas, búsqueda y filtros, URLs por slug, fichas de producto y panel administrativo con Filament.",
-        stack: ["Laravel 12", "Blade", "Tailwind CSS", "Filament", "Vite"],
-      },
-    ],
+      "Desde el catálogo se pueden filtrar productos, revisar presentaciones comerciales y reunir los artículos en una lista. La solicitud se envía al equipo de ventas sin crear una cuenta.",
     features: [
-      "Catálogo paginado y fichas individuales de producto",
-      "Buscador por nombre, medida y calibre",
-      "Blog corporativo con publicaciones administrables",
-      "Panel propio para gestionar productos y entradas",
-      "Formulario de contacto con validación y envío mediante SMTP",
-      "Navegación responsive y modo visual persistente",
+      "Catálogo paginado con búsqueda, filtros por categoría y una vista para productos de la línea sustentable.",
+      "Fichas con clave de producto, especificaciones y selector de presentación comercial.",
+      "Lista de cotización con cantidades y notas por artículo.",
+      "Información y contacto comercial para solicitar fabricación personalizada.",
     ],
-    technicalDecisions: [
-      "Separación de rutas, controladores, modelos y vistas mediante un MVC personalizado en la versión pública.",
-      "Pipeline Gulp para compilar Sass, minificar assets y generar variantes de imágenes.",
-      "Migración progresiva a Laravel y Eloquent para formalizar el dominio del catálogo.",
-      "Uso de slugs, categorías jerárquicas, especificaciones flexibles y soft deletes en la V2.",
-    ],
+    architecture:
+      "La plataforma reúne un sitio público en Next.js y un panel de administración en Filament. Laravel conecta la experiencia pública con la gestión del catálogo.",
+    myRole:
+      "Diseñé y desarrollé la experiencia pública, desde la navegación del catálogo y las fichas de producto hasta el flujo de cotización.",
     gallery: [
       {
-        src: "/projects/jorial-corporate.webp",
-        alt: "Vista pública del sitio corporativo Jorial",
+        src: "/projects/jorial-catalog.webp",
+        alt: "Catálogo de JORIAL con filtros por categoría y cuadrícula de productos",
+        caption: "Catálogo digital y filtros por categoría",
+      },
+      {
+        src: "/projects/jorial-product.webp",
+        alt: "Ficha de un guante de nitrilo con selector de presentación y botón para añadirlo a la cotización",
+        caption: "Ficha de producto y selección para cotizar",
       },
     ],
-    liveUrl: "https://www.jorial.com.mx",
+    liveUrl: "https://www.jorial.com.mx/",
   },
   {
     slug: "metal-festival-landing-page",

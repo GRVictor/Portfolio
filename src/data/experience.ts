@@ -7,14 +7,13 @@ export const experiences: Experience[] = [
     startDate: "2024",
     endDate: "Actualidad",
     description:
-      "Diseño y desarrollo Monsync, una plataforma de gestión empresarial multiplataforma, y el sitio corporativo de Jorial, que reúne su catálogo, blog y canales de contacto.",
+      "Diseño y desarrollo Monsync, una plataforma de gestión empresarial multiplataforma, y el sitio B2B de JORIAL, que reúne el catálogo y las solicitudes de cotización.",
     achievements: [
-      "Desarrollo de 17 módulos de Monsync con Flutter, Dart y Riverpod, con operación sin conexión y sincronización de datos.",
-      "Desarrollo del backend con Laravel y PostgreSQL e integración de facturación CFDI 4.0, pagos y suscripciones.",
-      "Implementación de 246 pruebas automatizadas entre la aplicación y el servidor.",
-      "Diseño y desarrollo del sitio corporativo de Jorial, incluido el catálogo con buscador, fichas de producto y blog.",
+      "Desarrollo de Monsync para gestionar ventas, inventario por sucursal y facturación CFDI 4.0.",
+      "Diseño de un flujo de caja que permite seguir cobrando y emitir tickets durante cortes de internet.",
+      "Diseño y desarrollo del catálogo B2B de JORIAL, con búsqueda, filtros, fichas de producto y una lista para solicitar cotizaciones.",
     ],
-    technologies: ["Flutter", "Dart", "Riverpod", "Laravel", "PostgreSQL", "SQLite", "Docker", "DigitalOcean"],
+    technologies: [],
   },
   {
     company: "Tecnologías Plásticas Jorial",
