@@ -1,2 +1,5 @@
+[build]
+  command = "env -u SPOTIFY_CLIENT_ID -u SPOTIFY_REFRESH_TOKEN npm run build"
+
 [functions."spotify-playback"]
   schedule = "* * * * *"
