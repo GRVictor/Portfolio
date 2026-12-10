@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
-import { AudioLines, Check, ExternalLink } from "lucide-react";
-import { spotifyActivity, spotifyProfile } from "@/data/spotify-activity";
+import { AudioLines, Check } from "lucide-react";
+import { SpotifyTunerActivity } from "./spotify-tuner-activity";
 import styles from "./frequency-tuner.module.css";
 
 type Signal = { frequency: number; amplitude: number };
@@ -87,44 +86,11 @@ export function FrequencyTuner() {
       }}>Saltar y ver canciones</button>}
       {stage === "unlocked" && (
         <div className={styles.reward}>
-          <h4 ref={result} tabIndex={-1}>Escuchado recientemente</h4>
-          <SpotifyActivity />
+          <h4 ref={result} tabIndex={-1}>Actividad de Spotify</h4>
+          <SpotifyTunerActivity />
         </div>
       )}
     </section>
-  );
-}
-
-function SpotifyActivity() {
-  const { resolvedTheme } = useTheme();
-  return <SpotifyActivityCard key={resolvedTheme} light={resolvedTheme === "light"} />;
-}
-
-function SpotifyActivityCard({ light }: { light: boolean }) {
-  const [unavailable, setUnavailable] = useState(false);
-
-  return (
-    <>
-      {unavailable ? (
-        <p className={styles.help} role="status">La actividad de Spotify no está disponible en este momento.</p>
-      ) : (
-        <picture className={styles.activity}>
-          <source media="(max-width: 560px)" srcSet={spotifyActivity(320, light)} />
-          {/* The existing README widget is a live SVG from its provider. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={spotifyActivity(600, light)}
-            alt="Actividad de Victor García en Spotify: pista en reproducción y canciones recientes"
-            referrerPolicy="no-referrer"
-            onError={() => setUnavailable(true)}
-          />
-        </picture>
-      )}
-      <div className={styles.activityLinks}>
-        <a href={spotifyProfile} target="_blank" rel="noreferrer">Ver perfil en Spotify <ExternalLink size={14} aria-hidden="true" /></a>
-        <a href={spotifyActivity(600, light)} target="_blank" rel="noreferrer">Abrir actividad <ExternalLink size={14} aria-hidden="true" /></a>
-      </div>
-    </>
   );
 }
 

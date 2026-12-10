@@ -119,9 +119,75 @@
 .reward h4 { font-size: 20px; font-weight: 650; }
 .activity { display: block; max-width: 600px; margin: 12px auto; }
 .activity img { display: block; width: 100%; height: auto; }
+.trackCard {
+  width: min(100%, 600px);
+  margin: 14px auto 4px;
+  padding: clamp(12px, 3vw, 18px);
+  border: 1px solid var(--panel-line);
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--panel-canvas-start), var(--panel-canvas-end));
+  text-align: left;
+}
+
+.nowPlaying {
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid var(--panel-badge-border);
+  border-radius: 7px;
+  background: var(--panel-badge);
+}
+
+.trackLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--panel-signal-text);
+  font: 600 12px var(--font-geist-mono), monospace;
+}
+
+.trackList { margin: 5px 0 0; padding: 0; list-style: none; }
+.trackList li + li { border-top: 1px solid var(--panel-line); }
+
+.trackLink {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 3px;
+  color: var(--panel-text);
+}
+
+.nowPlaying .trackLink { grid-template-columns: auto minmax(0, 1fr) auto; padding-bottom: 0; }
+.trackLink:hover strong { color: var(--panel-reference); text-decoration: underline; text-underline-offset: 3px; }
+.trackLink > svg { color: var(--panel-reference); }
+
+.albumArt {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 5px;
+  background: var(--panel-bg);
+  color: var(--panel-reference);
+}
+
+.trackText { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.trackText strong { font-size: 14px; line-height: 1.25; }
+.trackText span, .trackLink time, .observed { color: var(--panel-muted); font-size: 12px; }
+.trackLink time, .observed { max-width: 11ch; text-align: right; }
+
+@media (max-width: 420px) {
+  .trackList .trackLink { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 9px; row-gap: 2px; }
+  .trackList .albumArt { grid-row: span 2; }
+  .trackList .trackLink :is(time, .observed) { grid-column: 2; grid-row: 2; max-width: none; text-align: left; }
+  .trackList .trackLink > svg { grid-column: 3; grid-row: 1 / span 2; }
+}
+
+
 .activityLinks { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; }
 .activityLinks a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--panel-muted); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .activityLinks a:hover { color: var(--panel-text); }
+.spotifyCredit { margin-top: 2px; color: var(--panel-muted); font-size: 12px; }
 .tuner :is(a, button, input, h4):focus-visible { outline: 2px solid var(--panel-reference); outline-offset: 3px; }
 
 @media (max-width: 560px) {

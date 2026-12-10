@@ -113,6 +113,18 @@ La URL pública se configura mediante:
 NEXT_PUBLIC_SITE_URL=https://codestrokes.tech
 ```
 
+### Conectar Spotify
+
+Crea una app personal con Web API en el Dashboard de Spotify. Registra la URL de redirección `http://127.0.0.1:4382/callback` y ejecuta desde la raíz del proyecto:
+
+```bash
+node scripts/connect-spotify.mjs TU_CLIENT_ID
+```
+
+Abre `http://127.0.0.1:4382/` y autoriza la cuenta cuyo historial quieres mostrar. El script guarda `SPOTIFY_CLIENT_ID` y `SPOTIFY_REFRESH_TOKEN` en `.env.local`. Reinicia Next.js para comprobar la tarjeta. El flujo PKCE no necesita Client Secret. Mientras el servidor local esté encendido, consulta la reproducción cada 15 segundos, aunque cierres la pestaña. Las observaciones locales persisten al reiniciar el servidor.
+
+Para producción, configura las mismas dos variables en Netlify en el contexto Production y con alcance Functions. Marca el refresh token como secreto y vuelve a desplegar. Netlify Blobs conserva las renovaciones de la autorización entre ejecuciones. En producción, la función programada spotify-playback consulta la reproducción una vez por minuto, incluso con el sitio cerrado. Conserva hasta seis observaciones temporales (la reproducción actual y cinco anteriores) durante un máximo de 48 horas. El portafolio las combina con el historial oficial. Una reproducción que empiece y termine entre consultas puede quedar fuera hasta que Spotify la reporte. Si Spotify pide reconectar, repite el comando y actualiza el token en Netlify.
+
 ## Contacto
 
 - **Email:** [grojasvictor@gmail.com](mailto:grojasvictor@gmail.com)
