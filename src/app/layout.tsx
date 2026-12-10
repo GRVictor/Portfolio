@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { LogoLoader } from "@/components/logo-loader";
+import { SilkBackground } from "@/components/silk-background";
 import { ThemeProvider } from "@/components/theme-provider";
 import { personalInfo, siteConfig } from "@/config/site";
 
@@ -54,7 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <LogoLoader />
           <noscript><style>{"#brand-loader { display: none !important; }"}</style></noscript>
           <div id="portfolio-shell">
-          <div className="aurora-background" aria-hidden="true" />
+          <SilkBackground />
           <a className="sr-only z-[100] rounded-md bg-background p-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2" href="#main-content">
             Saltar al contenido
           </a>
