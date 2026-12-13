@@ -10,8 +10,8 @@ export const projects: Project[] = [
     year: "2024 - Actualidad",
     stack: [],
     featured: true,
-    image: "/projects/monsync-landing.webp",
-    imageAlt: "Portada del sitio oficial de Monsync con una demostración de venta sin conexión",
+    image: "/projects/monsync-site.webp",
+    imageAlt: "Portada del sitio oficial de Monsync con el mensaje Cobra aunque falle el internet",
     overview:
       "Monsync es un punto de venta para negocios mexicanos, disponible en Windows y desde el navegador.",
     problem:
@@ -27,9 +27,14 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/projects/monsync-app.webp",
-        alt: "Pantalla pública de bienvenida de la aplicación web de Monsync",
-        caption: "Pantalla de bienvenida de la aplicación web",
+        src: "/projects/monsync-demo.webp",
+        alt: "Demostración pública del panel de inicio de Monsync en una laptop",
+        caption: "Demostración del panel de inicio en el sitio oficial",
+      },
+      {
+        src: "/projects/monsync-web.webp",
+        alt: "Pantalla pública de Monsync con opciones para iniciar sesión y crear una cuenta",
+        caption: "Pantalla de bienvenida de Monsync web",
       },
     ],
     productUrl: "https://monsync.com.mx/",
@@ -71,8 +76,8 @@ export const projects: Project[] = [
     year: "2024 - Actualidad",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "Filament"],
     featured: false,
-    image: "/projects/jorial-home.webp",
-    imageAlt: "Portada del sitio de JORIAL con su presentación de empaques industriales",
+    image: "/projects/jorial-site.webp",
+    imageAlt: "Portada de JORIAL con el titular Empaque industrial. Precisión y una fotografía de empaques",
     overview:
       "La plataforma reúne la presencia corporativa de JORIAL, su catálogo digital de productos y un recorrido para solicitar cotizaciones para compras empresariales.",
     problem:
@@ -91,12 +96,12 @@ export const projects: Project[] = [
       "Diseñé y desarrollé la experiencia pública, desde la navegación del catálogo y las fichas de producto hasta el flujo de cotización.",
     gallery: [
       {
-        src: "/projects/jorial-catalog.webp",
+        src: "/projects/jorial-catalog-view.webp",
         alt: "Catálogo de JORIAL con filtros por categoría y cuadrícula de productos",
         caption: "Catálogo digital y filtros por categoría",
       },
       {
-        src: "/projects/jorial-product.webp",
+        src: "/projects/jorial-product-view.webp",
         alt: "Ficha de un guante de nitrilo con selector de presentación y botón para añadirlo a la cotización",
         caption: "Ficha de producto y selección para cotizar",
       },
