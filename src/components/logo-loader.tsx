@@ -28,8 +28,9 @@ function AnimatedLoader() {
     if (finished) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches) {
-      setFinished(true);
-      return;
+      // CSS already hides the cover. Unmount it without starting the animation.
+      const skipFrame = requestAnimationFrame(() => setFinished(true));
+      return () => cancelAnimationFrame(skipFrame);
     }
 
     dialog.current?.setAttribute("data-running", "true");
