@@ -52,7 +52,7 @@ export default function HomePage() {
             const href = `/proyectos/${project.slug}`;
             return (
               <article className="work-card" key={project.slug} data-reveal data-reveal-delay={index === 2 ? 100 : 0}>
-                <Link className="work-image" href={href} aria-label={`Explorar ${project.title}`}>
+                <Link className="project-preview" href={href} aria-label={`Explorar ${project.title}`}>
                   <Image
                     src={project.image}
                     alt={project.imageAlt}

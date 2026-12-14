@@ -3,9 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { GitHubIcon } from "@/components/brand-icons";
-import { TechBadge } from "@/components/tech-badge";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardTitle } from "@/components/ui/card";
 import type { Project } from "@/types";
 
 export function OtherProjects({ projects }: { projects: Project[] }) {
@@ -21,53 +19,51 @@ export function OtherProjects({ projects }: { projects: Project[] }) {
   }
 
   return (
-    <div className={projects.length <= 2 ? "grid gap-4 sm:grid-cols-2" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
+    <div className={projects.length <= 2 ? "grid gap-10 sm:grid-cols-2" : "grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
       {projects.map((project) => (
-        <Card className="group overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-md" key={project.slug}>
+        <article className="flex flex-col gap-4" key={project.slug}>
           <Link
             aria-label={`Ver caso de estudio: ${project.title}`}
-            className="relative block aspect-[16/9] overflow-hidden border-b bg-muted"
+            className="project-preview"
             href={`/proyectos/${project.slug}`}
           >
             <Image
               alt={project.imageAlt}
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
               fill
               sizes="(max-width: 640px) 100vw, 640px"
               src={project.image}
             />
           </Link>
-          <CardHeader>
+          <div className="space-y-2">
             <div className="flex items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="outline">{project.type}</Badge>
-                <Badge variant="secondary">{project.year}</Badge>
-              </div>
+              <p className="font-mono text-xs text-muted-foreground">
+                {project.type} · {project.year}{project.imageIsMockup ? " · Representación visual" : ""}
+              </p>
               {project.repositoryUrl ? (
                 <a aria-label={`Repositorio de ${project.title}`} className="rounded-sm text-muted-foreground hover:text-foreground" href={project.repositoryUrl} rel="noreferrer" target="_blank">
                   <GitHubIcon className="size-4" />
                 </a>
               ) : null}
             </div>
-            <CardTitle className="pt-3 text-lg">
+            <CardTitle className="text-lg">
               <Link className="underline-offset-4 hover:underline" href={`/proyectos/${project.slug}`}>{project.title}</Link>
             </CardTitle>
             <p className="text-sm leading-6 text-muted-foreground">{project.shortDescription}</p>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            {project.stack.slice(0, 3).map((item) => <TechBadge key={item}>{item}</TechBadge>)}
-          </CardContent>
-          <CardFooter className="mt-auto justify-between gap-4">
+            {project.stack.length ? (
+              <p className="font-mono text-xs leading-5 text-muted-foreground">{project.stack.slice(0, 3).join(" · ")}</p>
+            ) : null}
+          </div>
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link className="inline-flex items-center gap-2 text-sm font-medium hover:underline" href={`/proyectos/${project.slug}`}>
-              Ver detalles <ArrowUpRight className="size-4" />
+              Ver detalles <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
             {project.liveUrl ? (
               <a className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline" href={project.liveUrl} rel="noreferrer" target="_blank">
-                Ver sitio <ArrowUpRight className="size-4" />
+                Ver sitio <ArrowUpRight aria-hidden="true" className="size-4" />
               </a>
             ) : null}
-          </CardFooter>
-        </Card>
+          </div>
+        </article>
       ))}
     </div>
   );
