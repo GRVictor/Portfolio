@@ -47,7 +47,32 @@ export default function HomePage() {
       </section>
       <section className="projects-block" id="proyectos" aria-labelledby="projects-title"><div className="wrap-shell">
         <div className="section-heading" data-reveal><div><p className="eyebrow">UNA SELECCIÓN DE MI TRABAJO</p><h2 id="projects-title">Proyectos que<br /><em>he construido.</em></h2></div><Link className="pill pill-outline" href="/proyectos">Todos los proyectos</Link></div>
-        <div className="work-grid">{projects.slice(0, 3).map((project, index) => <article className={`work-card work-card-${index}`} key={project.slug} data-reveal data-reveal-delay={index === 2 ? 100 : 0}><Link className="work-image" href={`/proyectos/${project.slug}`} aria-label={`Explorar ${project.title}`}><Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 550px" /><span className="work-label">{project.imageIsMockup ? "REPRESENTACIÓN VISUAL" : project.type}</span></Link><div className="work-copy"><p className="eyebrow">{project.type} · {project.year}</p><h3><Link href={`/proyectos/${project.slug}`}>{project.title}</Link></h3><p>{project.shortDescription}</p>{project.stack.length ? <div className="work-tech">{project.stack.slice(0, 4).map(item => <span key={item}>{item}</span>)}</div> : null}<Link className="text-link" href={`/proyectos/${project.slug}`}>Explorar proyecto</Link></div></article>)}</div>
+        <div className="work-grid">
+          {projects.slice(0, 3).map((project, index) => {
+            const href = `/proyectos/${project.slug}`;
+            return (
+              <article className="work-card" key={project.slug} data-reveal data-reveal-delay={index === 2 ? 100 : 0}>
+                <Link className="work-image" href={href} aria-label={`Explorar ${project.title}`}>
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    fill
+                    sizes={index === 0
+                      ? "(max-width: 767px) calc(100vw - 40px), (max-width: 1416px) 55vw, 700px"
+                      : "(max-width: 767px) calc(100vw - 40px), (max-width: 1416px) 50vw, 650px"}
+                  />
+                </Link>
+                <div className="work-copy">
+                  <p className="eyebrow">{project.type} · {project.year}{project.imageIsMockup ? " · Representación visual" : ""}</p>
+                  <h3><Link href={href}>{project.title}</Link></h3>
+                  <p>{project.shortDescription}</p>
+                  {project.stack.length ? <div className="work-tech">{project.stack.slice(0, 4).map(item => <span key={item}>{item}</span>)}</div> : null}
+                  <Link className="text-link" href={href}>Explorar proyecto</Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div></section>
       <section className="experience-block wrap-shell" aria-labelledby="experience-title"><div data-reveal><p className="eyebrow">APRENDER CONSTRUYENDO</p><h2 id="experience-title">El camino<br /><em>hasta aquí.</em></h2><p className="section-note">Cada reto, una nueva forma de pensar el software.</p></div><div className="career-list">{experiences.map(item => <article key={item.role} data-reveal><p className="eyebrow">{item.startDate} — {item.endDate}</p><h3>{item.role}</h3><p className="career-company">{item.company}</p><p>{item.description}</p></article>)}</div></section>
       <section className="contact-banner" aria-labelledby="contact-title"><div className="wrap-shell"><p className="eyebrow">LAS BUENAS IDEAS EMPIEZAN CON UNA CONVERSACIÓN</p><h2 id="contact-title" data-reveal>¿Qué vamos<br />a <em>construir?</em><span aria-hidden="true"><BrandMark className="identity-symbol" /></span></h2><div className="contact-bottom" data-reveal><p>Un proyecto, un reto técnico o una idea.<br />Me gustaría conocerla.</p><a className="pill pill-dark" href={`mailto:${personalInfo.email}`}>Hablemos por correo</a></div></div></section>
