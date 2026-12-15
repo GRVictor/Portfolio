@@ -8,7 +8,7 @@ import type { createVinyl } from "./vinyl-scene";
 import styles from "./frequency-tuner.module.css";
 
 type Stage = "idle" | "playing" | "tuned" | "unlocked";
-const periods = [3000, 2700, 2400];
+const periods = [3000, 2400, 1850];
 const arcHalfWidth = .11;
 const perfectHalfWidth = .035;
 const initialPulse = { turns: .25, direction: 1, target: 1 };
@@ -60,7 +60,13 @@ export function FrequencyTuner() {
       const timer = setTimeout(() => setStage("unlocked"), reduced ? 0 : 1200);
       return () => clearTimeout(timer);
     }
-    if (unlocked) result.current?.focus({ preventScroll: true });
+    if (unlocked) {
+      result.current?.focus({ preventScroll: true });
+      const title = document.getElementById("frequency-title");
+      if (title && title.getBoundingClientRect().top < 100) {
+        title.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
+      }
+    }
   }, [stage, unlocked, reduced]);
 
   useEffect(() => {
@@ -233,7 +239,7 @@ export function FrequencyTuner() {
       <div className={styles.layout} data-stage={stage}>
         <div className={styles.info}>
           <p className={styles.label}><AudioLines size={16} aria-hidden="true" /> SPOTIFY</p>
-          <h3 id="frequency-title">Encuentra <em>mi frecuencia.</em></h3>
+          <h3 id="frequency-title">{unlocked ? <>Así suena <em>mi código.</em></> : <>Encuentra <em>mi frecuencia.</em></>}</h3>
           {!unlocked && stage !== "tuned" && (
             <>
               <p className={styles.help} id="frequency-help">
@@ -288,10 +294,7 @@ export function FrequencyTuner() {
       </div>
       {unlocked && (
         <div className={styles.reward}>
-          <div className={styles.equalizer} aria-hidden="true">
-            {Array.from({ length: 38 }, (_, i) => <i key={i} style={{ animationDelay: `-${i * .17}s`, height: `${25 + 65 * Math.abs(Math.cos(i * .8))}%` }} />)}
-          </div>
-          <h4 ref={result} tabIndex={-1}>Actividad de Spotify</h4>
+          <h4 className="sr-only" ref={result} tabIndex={-1}>Actividad de Spotify</h4>
           <SpotifyTunerActivity />
         </div>
       )}

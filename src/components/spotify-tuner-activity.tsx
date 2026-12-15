@@ -2,15 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { AudioLines, ExternalLink, Music2 } from "lucide-react";
+import { ArrowUpRight, Music2 } from "lucide-react";
 import { spotifyActivity, spotifyProfile } from "@/data/spotify-activity";
 import type { SpotifyActivityResponse, SpotifyTrack } from "@/types/spotify";
+import { BrandMark } from "./brand-mark";
 import styles from "./frequency-tuner.module.css";
 
 const dateFormat = new Intl.DateTimeFormat("es-MX", {
   month: "short",
   day: "numeric",
-  hour: "numeric",
+  hour: "2-digit",
+  hourCycle: "h23",
   minute: "2-digit",
 });
 
@@ -69,35 +71,58 @@ export function SpotifyTunerActivity() {
       {activity?.status === "ready" && (
         <div className={styles.trackCard}>
           <div className={styles.nowPlaying}>
-            <p className={styles.trackLabel}><AudioLines size={16} aria-hidden="true" /> En reproducción</p>
-            {activity.nowPlaying
-              ? <TrackLink track={activity.nowPlaying} />
-              : <p className={styles.help}>{activity.playbackAvailable ? "Sin reproducción activa" : "Reproducción actual no disponible"}</p>}
-          </div>
-          <h5 className={styles.trackLabel}>Últimas canciones</h5>
-          {activity.recent.length > 0
-            ? <ol className={styles.trackList}>
-                {activity.recent.map((track, index) => (
-                  <li key={`${track.id}-${track.source === "history" ? track.playedAt : track.observedAt}-${index}`}>
-                    <TrackLink track={track} playedAt={track.source === "history" ? track.playedAt : undefined} observed={track.source === "playback"} />
-                  </li>
+            <p className={styles.trackLabel}>
+              <span className={styles.equalizer} data-live={!!activity.nowPlaying} aria-hidden="true">
+                {[45, 80, 100, 55, 85].map((height, i) => (
+                  <i key={i} style={{ animationDelay: `-${i * .17}s`, height: `${height}%` }} />
                 ))}
-              </ol>
-            : <p className={styles.help}>Spotify aún no reporta canciones recientes.</p>}
+              </span>
+              {activity.nowPlaying ? "En reproducción" : activity.playbackAvailable ? "En pausa" : "Sin señal"}
+            </p>
+            {activity.nowPlaying ? <TrackLink track={activity.nowPlaying} featured /> : (
+              <>
+                <Sleeve />
+                <p className={styles.help}>{activity.playbackAvailable ? "Sin reproducción activa" : "Reproducción actual no disponible"}</p>
+              </>
+            )}
+          </div>
+          <div className={styles.history}>
+            <h5 className={styles.trackLabel}>Últimas canciones</h5>
+            {activity.recent.length > 0
+              ? <ol className={styles.trackList}>
+                  {activity.recent.map((track, index) => (
+                    <li key={`${track.id}-${track.source === "history" ? track.playedAt : track.observedAt}-${index}`}>
+                      <TrackLink track={track} timestamp={track.source === "history" ? track.playedAt : track.observedAt} />
+                    </li>
+                  ))}
+                </ol>
+              : <p className={styles.help}>Spotify aún no reporta canciones recientes.</p>}
+          </div>
         </div>
       )}
       <div className={styles.activityLinks}>
-        <a href={spotifyProfile} target="_blank" rel="noreferrer">Ver perfil en Spotify <ExternalLink size={14} aria-hidden="true" /></a>
+        <a href={spotifyProfile} target="_blank" rel="noreferrer">Ver perfil en Spotify <ArrowUpRight size={14} aria-hidden="true" /></a>
       </div>
       {activity?.status === "ready" && <p className={styles.spotifyCredit}>Mini app desarrollada por Victor García.</p>}
     </>
   );
 }
 
-function TrackLink({ track, playedAt, observed }: { track: SpotifyTrack; playedAt?: string; observed?: boolean }) {
+function Sleeve({ art }: { art?: string | null }) {
+  return (
+    <span className={styles.sleeve} aria-hidden="true">
+      {art
+        ? /* eslint-disable-next-line @next/next/no-img-element */
+          <img src={art} alt="" width={224} height={224} />
+        : <span><BrandMark /></span>}
+    </span>
+  );
+}
+
+function TrackLink({ track, timestamp, featured }: { featured?: boolean; track: SpotifyTrack; timestamp?: string }) {
   return (
     <a className={styles.trackLink} href={track.songUrl} target="_blank" rel="noreferrer">
-      {track.albumArt
+      {featured ? <Sleeve art={track.albumArt} /> : track.albumArt
         ? /* eslint-disable-next-line @next/next/no-img-element */
           <img className={styles.albumArt} src={track.albumArt} alt="" width={44} height={44} loading="lazy" />
         : <span className={styles.albumArt}><Music2 size={17} aria-hidden="true" /></span>}
@@ -105,9 +130,8 @@ function TrackLink({ track, playedAt, observed }: { track: SpotifyTrack; playedA
         <strong>{track.title}</strong>
         <span>{track.artist}</span>
       </span>
-      {observed && <span className={styles.observed}>Detectada en reproducción</span>}
-      {playedAt && <time dateTime={playedAt}>{dateFormat.format(new Date(playedAt))}</time>}
-      <ExternalLink size={15} aria-hidden="true" />
+      {timestamp && <time dateTime={timestamp}>{dateFormat.format(new Date(timestamp))}</time>}
+      <ArrowUpRight size={15} aria-hidden="true" />
     </a>
   );
 }
