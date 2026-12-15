@@ -1,229 +1,271 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AudioLines, Check } from "lucide-react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { AudioLines, Check, Volume2, VolumeX } from "lucide-react";
+import { BrandMark } from "./brand-mark";
 import { SpotifyTunerActivity } from "./spotify-tuner-activity";
+import type { createVinyl } from "./vinyl-scene";
 import styles from "./frequency-tuner.module.css";
 
-type Signal = { frequency: number; amplitude: number };
-type Stage = "locked" | "tuned" | "unlocked";
+type Stage = "idle" | "playing" | "tuned" | "unlocked";
+const periods = [3000, 2700, 2400];
+const notes = [220, 277.18, 329.63, 293.66, 369.99, 440, 329.63, 415.3, 493.88];
 
-const initialSignal = { frequency: 35, amplitude: 35 };
-const random = (min: number, max: number) => Math.floor(min + Math.random() * (max - min + 1));
-const makeTarget = (): Signal => ({ frequency: random(48, 83), amplitude: random(44, 87) });
-const axes = { frequency: "Frecuencia", amplitude: "Amplitud" } as const;
+function chime(audio: AudioContext, frequency: number) {
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+  const now = audio.currentTime;
+  oscillator.frequency.value = frequency;
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(.075, now + .012);
+  gain.gain.exponentialRampToValueAtTime(.0001, now + .55);
+  oscillator.connect(gain).connect(audio.destination);
+  oscillator.start(now);
+  oscillator.stop(now + .6);
+}
 
 export function FrequencyTuner() {
-  const [target, setTarget] = useState<Signal | null>(null);
-  const [signal, setSignal] = useState(initialSignal);
-  const [stage, setStage] = useState<Stage>("locked");
-  const [skipped, setSkipped] = useState(false);
+  const [stage, setStage] = useState<Stage>("idle");
+  const [hits, setHits] = useState(0);
+  const [sound, setSound] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const [reduced, setReduced] = useState(false);
+  const audio = useRef<AudioContext | null>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const orbit = useRef<HTMLSpanElement>(null);
   const result = useRef<HTMLHeadingElement>(null);
-  const moveFocus = useRef(false);
-  const accuracy = target
-    ? 100 - Math.max(Math.abs(signal.frequency - target.frequency), Math.abs(signal.amplitude - target.amplitude))
-    : 0;
-  const matched = target !== null && accuracy >= 95;
+  const pulse = useRef({ turns: .25, lastHit: -1 });
+  const ring = Math.min(2, Math.floor(hits / 3));
+  const playing = stage === "playing";
+  const unlocked = stage === "unlocked";
 
   useEffect(() => {
-    // Initialize only on the client so server and hydration markup agree.
-    const frame = requestAnimationFrame(() => setTarget(makeTarget()));
-    return () => cancelAnimationFrame(frame);
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(preference.matches);
+    const frame = requestAnimationFrame(update);
+    preference.addEventListener("change", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      preference.removeEventListener("change", update);
+      void audio.current?.close();
+    };
   }, []);
 
   useEffect(() => {
-    if (stage === "locked" && matched) {
-      const timer = setTimeout(() => setStage("tuned"), 800);
-      return () => clearTimeout(timer);
-    }
     if (stage === "tuned") {
-      const timer = setTimeout(() => setStage("unlocked"), 480);
+      const timer = setTimeout(() => setStage("unlocked"), reduced ? 0 : 1200);
       return () => clearTimeout(timer);
     }
-  }, [matched, signal, stage]);
+    if (unlocked) result.current?.focus({ preventScroll: true });
+  }, [stage, unlocked, reduced]);
 
   useEffect(() => {
-    if (stage !== "unlocked") return;
-    if (moveFocus.current) result.current?.focus({ preventScroll: true });
-  }, [stage]);
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(""), 950);
+    return () => clearTimeout(timer);
+  }, [feedback, hits]);
+
+  const scene = useRef<ReturnType<typeof createVinyl>>(undefined);
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element) return;
+    let disposed = false;
+    function fallback() {
+      scene.current?.dispose();
+      scene.current = undefined;
+      element?.removeAttribute("data-ready");
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void import("./vinyl-scene").then(({ createVinyl }) => {
+        if (disposed) return;
+        scene.current = createVinyl(element);
+        element.dispatchEvent(new Event("vinyl-ready"));
+      }).catch(fallback);
+    }, { rootMargin: "180px" });
+    observer.observe(element);
+    element.addEventListener("webglcontextlost", fallback);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      element.removeEventListener("webglcontextlost", fallback);
+      fallback();
+    };
+  }, [unlocked]);
+
+  const animationTime = useRef(0);
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element) return;
+    let visible = false;
+    let frame = 0;
+    let previous = 0;
+    let lastDraw = 0;
+    let light = !document.documentElement.classList.contains("dark");
+
+    function draw() {
+      if (!scene.current) return;
+      scene.current.draw(animationTime.current / 1000, hits, light, reduced);
+      element?.setAttribute("data-ready", "");
+    }
+
+    function tick(now: number) {
+      const delta = previous ? Math.min(now - previous, 100) : 0;
+      previous = now;
+      animationTime.current += delta;
+      if (playing && orbit.current) {
+        pulse.current.turns += delta / periods[ring];
+        orbit.current.style.transform = `rotate(${pulse.current.turns}turn)`;
+      }
+      if (now - lastDraw >= 1000 / 30) {
+        draw();
+        lastDraw = now;
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function refresh() {
+      cancelAnimationFrame(frame);
+      previous = 0;
+      light = !document.documentElement.classList.contains("dark");
+      draw();
+      if (visible && !document.hidden && !reduced) frame = requestAnimationFrame(tick);
+    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    });
+    const size = new ResizeObserver(refresh);
+    const theme = new MutationObserver(refresh);
+    visibility.observe(element);
+    size.observe(element);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("visibilitychange", refresh);
+    element.addEventListener("vinyl-ready", refresh);
+    refresh();
+    return () => {
+      cancelAnimationFrame(frame);
+      visibility.disconnect();
+      size.disconnect();
+      theme.disconnect();
+      document.removeEventListener("visibilitychange", refresh);
+      element.removeEventListener("vinyl-ready", refresh);
+    };
+  }, [playing, ring, hits, reduced, unlocked]);
+
+  function toggleSound() {
+    if (!sound) {
+      try {
+        audio.current ??= new AudioContext();
+        void audio.current.resume().catch(() => setSound(false));
+        chime(audio.current, 330);
+      } catch {
+        setFeedback("Audio no disponible");
+        return;
+      }
+    }
+    setSound(!sound);
+  }
+
+  function tap() {
+    if (stage === "idle") {
+      pulse.current = { turns: .25, lastHit: -1 };
+      setStage("playing");
+      return;
+    }
+    if (!playing) return;
+    const clock = pulse.current;
+    const beat = Math.round(clock.turns);
+    if (!reduced) {
+      if (clock.lastHit === beat) return;
+      const distance = clock.turns - beat;
+      if (Math.abs(distance) > .11) {
+        setFeedback(distance < 0 ? "Muy pronto" : "Muy tarde");
+        return;
+      }
+      clock.lastHit = beat;
+    }
+    if (sound && audio.current) {
+      chime(audio.current, notes[hits]);
+      if (hits === 8) {
+        chime(audio.current, 329.63);
+        chime(audio.current, 659.25);
+      }
+    }
+    const next = hits + 1;
+    setHits(next);
+    setFeedback(next % 3 === 0 ? "¡Sincronizado!" : "¡A tiempo!");
+    if (next === 9) setStage("tuned");
+  }
+
+  function tapOnKey(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.code !== "Space" && event.key !== "Enter") return;
+    event.preventDefault();
+    if (!event.repeat) tap();
+  }
 
   return (
     <section className={styles.tuner} aria-labelledby="frequency-title">
-      <header className={styles.header}>
-        <div>
-          <p className={styles.label}><AudioLines size={15} aria-hidden="true" /> SPOTIFY</p>
-          <h3 id="frequency-title">Sintonizador de frecuencia</h3>
+      <div className={styles.layout} data-stage={stage}>
+        <div className={styles.info}>
+          <p className={styles.label}><AudioLines size={16} aria-hidden="true" /> SPOTIFY</p>
+          <h3 id="frequency-title">Encuentra <em>mi frecuencia.</em></h3>
+          {!unlocked && stage !== "tuned" && (
+            <>
+              <p className={styles.help} id="frequency-help">
+                {reduced ? "Pulsa tres veces por anillo, a tu ritmo." :
+                  "Pulsa cuando el punto blanco cruce el arco lima. Consigue tres aciertos por anillo."}
+              </p>
+              <div className={styles.progress} aria-hidden="true">
+                {periods.map((_, index) => (
+                  <span key={index} data-active={index === ring}>
+                    {[0, 1, 2].map(step => <i key={step} data-lit={hits > index * 3 + step} />)}
+                  </span>
+                ))}
+              </div>
+              <p className={styles.status} role="status">
+                Anillo {ring + 1} de 3 · {hits % 3}/3 {feedback && <strong>{feedback}</strong>}
+              </p>
+              <div className={styles.actions}>
+                <button type="button" className={styles.play} onClick={tap} aria-describedby="frequency-help" onKeyDown={tapOnKey}>
+                  {playing ? "Pulsar" : "Sintonizar"}
+                </button>
+                <button type="button" className={styles.sound} onClick={toggleSound} aria-label="Sonido" aria-pressed={sound}>
+                  {sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
+                </button>
+                <button className={styles.skip} type="button" onClick={() => setStage("unlocked")}>Ver mi música</button>
+              </div>
+            </>
+          )}
+          {stage === "tuned" && <p className={styles.success} role="status"><Check size={18} /> Señal sintonizada</p>}
         </div>
-        {stage === "locked" && <output className={styles.percent} aria-live="off" aria-label="Sincronización">{accuracy}%</output>}
-        {stage !== "locked" && !skipped && <span className={styles.success} role="status"><Check size={16} /> Señal sintonizada</span>}
-      </header>
-      {stage === "locked" && <p className={styles.help} id="frequency-help">Superpón ambas ondas y mantén el ajuste hasta sintonizar la señal.</p>}
-      <SignalCanvas target={target} signal={signal} accuracy={accuracy} equalizer={stage !== "locked"} />
-      {stage !== "unlocked" && (
-        <>
-          <div className={styles.legend} aria-hidden="true"><span>Referencia</span><span>Tu señal</span></div>
-          <fieldset className={styles.controls} disabled={stage !== "locked" || !target} aria-describedby="frequency-help">
-            <legend className="sr-only">Ajustes de la señal</legend>
-            {(Object.keys(axes) as (keyof Signal)[]).map(axis => (
-              <label key={axis}>
-                <span>{axes[axis]} <span className={styles.value} aria-hidden="true">{signal[axis]}</span></span>
-                <input type="range" min={0} max={100} value={signal[axis]} onChange={event => {
-                  const value = event.currentTarget.valueAsNumber;
-                  moveFocus.current = true;
-                  setSignal(previous => ({ ...previous, [axis]: value }));
-                }}
-                  aria-valuetext={target ? `${signal[axis]}. ${Math.abs(signal[axis] - target[axis]) <= 5 ? "En sintonía" : signal[axis] < target[axis] ? "Sube un poco" : "Baja un poco"}` : String(signal[axis])}
-                />
-              </label>
-            ))}
-          </fieldset>
-        </>
-      )}
-      {stage === "locked" && <button className={styles.skip} type="button" onClick={() => {
-        moveFocus.current = true;
-        setSkipped(true);
-        setStage("unlocked");
-      }}>Saltar y ver canciones</button>}
-      {stage === "unlocked" && (
+        {!unlocked && (
+          <button className={styles.disc} type="button" tabIndex={-1} disabled={stage === "tuned"}
+            aria-label={playing ? "Pulsar el disco" : "Iniciar con el disco"} onClick={tap} onKeyDown={tapOnKey}>
+            <canvas ref={canvas} aria-hidden="true" />
+            <span className={styles.backup} />
+            <span className={styles.face}>
+              <span className={styles.hub}><BrandMark /></span>
+              {stage !== "tuned" && (
+                <span className={styles.track} style={{ width: ["77.59%", "57.76%", "37.93%"][ring] }}>
+                  <span className={styles.target} />
+                  <span ref={orbit} className={styles.orbit} />
+                </span>
+              )}
+            </span>
+          </button>
+        )}
+      </div>
+      {unlocked && (
         <div className={styles.reward}>
+          <div className={styles.equalizer} aria-hidden="true">
+            {Array.from({ length: 38 }, (_, i) => <i key={i} style={{ animationDelay: `-${i * .17}s`, height: `${25 + 65 * Math.abs(Math.cos(i * .8))}%` }} />)}
+          </div>
           <h4 ref={result} tabIndex={-1}>Actividad de Spotify</h4>
           <SpotifyTunerActivity />
         </div>
       )}
     </section>
   );
-}
-
-function SignalCanvas({ target, signal, accuracy, equalizer }: {
-  target: Signal | null; signal: Signal; accuracy: number; equalizer: boolean;
-}) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const current = useRef({ target, signal, accuracy, equalizer });
-
-  useEffect(() => {
-    current.current = { target, signal, accuracy, equalizer };
-    canvas.current?.dispatchEvent(new Event("signal-update"));
-  }, [target, signal, accuracy, equalizer]);
-
-  useEffect(() => {
-    const element = canvas.current;
-    const context = element?.getContext("2d");
-    if (!element || !context) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-    let visible = true;
-    let time = 0;
-
-    function readPalette(canvas: HTMLCanvasElement) {
-      const tokens = getComputedStyle(canvas);
-      return {
-        axis: tokens.getPropertyValue("--panel-axis").trim(),
-        reference: tokens.getPropertyValue("--panel-reference").trim(),
-        signal: tokens.getPropertyValue("--panel-signal").trim(),
-      };
-    }
-
-    let palette = readPalette(element);
-
-    function paint(ctx: CanvasRenderingContext2D) {
-      const inputs = current.current;
-      ctx.clearRect(0, 0, width, height);
-      if (!width || !height) return;
-      const center = height / 2;
-      if (inputs.equalizer) {
-        const count = 30;
-        const step = width / count;
-        ctx.fillStyle = palette.signal;
-        for (let i = 0; i < count; i++) {
-          const strength = .14 + .56 * Math.abs(Math.sin(i * 1.7 + time) * Math.cos(i * .29 - time * .8));
-          const bar = height * strength;
-          ctx.globalAlpha = .45 + strength * .7;
-          ctx.fillRect(i * step + step * .24, center - bar / 2, step * .52, bar);
-        }
-        ctx.globalAlpha = 1;
-        return;
-      }
-      ctx.strokeStyle = palette.axis;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, center);
-      ctx.lineTo(width, center);
-      ctx.stroke();
-      function wave(values: Signal, color: string, lineWidth: number, dashed: boolean) {
-        const cycles = 1 + values.frequency * .036;
-        const amplitude = height * (.05 + values.amplitude * .0038);
-        ctx.strokeStyle = color;
-        ctx.lineWidth = lineWidth;
-        ctx.setLineDash(dashed ? [4, 4] : []);
-        ctx.beginPath();
-        for (let x = 0; x <= width + 1; x += 2) {
-          const y = center + amplitude * Math.sin(x / width * cycles * Math.PI * 2 - time);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-      if (inputs.target) wave(inputs.target, palette.reference, 1.8, true);
-      ctx.globalAlpha = .45 + inputs.accuracy * .0055;
-      wave(inputs.signal, palette.signal, 1.7 + inputs.accuracy * .013, false);
-      ctx.globalAlpha = 1;
-    }
-
-    function refresh() {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      if (motion.matches) time = 0;
-      if (context) paint(context);
-      if (!motion.matches && visible && !document.hidden) frame = requestAnimationFrame(tick);
-    }
-
-    function tick(timestamp: number) {
-      time = timestamp / 550;
-      if (context) paint(context);
-      frame = requestAnimationFrame(tick);
-    }
-
-    function resize() {
-      if (!element || !context) return;
-      const size = element.getBoundingClientRect();
-      width = size.width;
-      height = size.height;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      element.width = Math.round(width * ratio);
-      element.height = Math.round(height * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      refresh();
-    }
-
-    const sizeObserver = new ResizeObserver(resize);
-    const themeObserver = new MutationObserver(() => {
-      palette = readPalette(element);
-      refresh();
-    });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    const viewObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      refresh();
-    });
-    sizeObserver.observe(element);
-    viewObserver.observe(element);
-    element.addEventListener("signal-update", refresh);
-    motion.addEventListener("change", refresh);
-    document.addEventListener("visibilitychange", refresh);
-    resize();
-    return () => {
-      cancelAnimationFrame(frame);
-      sizeObserver.disconnect();
-      themeObserver.disconnect();
-      viewObserver.disconnect();
-      element.removeEventListener("signal-update", refresh);
-      motion.removeEventListener("change", refresh);
-      document.removeEventListener("visibilitychange", refresh);
-    };
-  }, []);
-
-  return <canvas className={styles.canvas} ref={canvas} aria-hidden="true" />;
 }
