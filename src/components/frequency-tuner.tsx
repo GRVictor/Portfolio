@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { AudioLines, Check, Volume2, VolumeX } from "lucide-react";
 import { BrandMark } from "./brand-mark";
 import { SpotifyTunerActivity } from "./spotify-tuner-activity";
@@ -9,6 +9,9 @@ import styles from "./frequency-tuner.module.css";
 
 type Stage = "idle" | "playing" | "tuned" | "unlocked";
 const periods = [3000, 2700, 2400];
+const arcHalfWidth = .11;
+const perfectHalfWidth = .035;
+const initialPulse = { turns: .25, direction: 1, target: 1 };
 const notes = [220, 277.18, 329.63, 293.66, 369.99, 440, 329.63, 415.3, 493.88];
 
 function chime(audio: AudioContext, frequency: number) {
@@ -27,6 +30,7 @@ function chime(audio: AudioContext, frequency: number) {
 export function FrequencyTuner() {
   const [stage, setStage] = useState<Stage>("idle");
   const [hits, setHits] = useState(0);
+  const [score, setScore] = useState(0);
   const [sound, setSound] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [reduced, setReduced] = useState(false);
@@ -34,7 +38,7 @@ export function FrequencyTuner() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const orbit = useRef<HTMLSpanElement>(null);
   const result = useRef<HTMLHeadingElement>(null);
-  const pulse = useRef({ turns: .25, lastHit: -1 });
+  const pulse = useRef({ ...initialPulse });
   const ring = Math.min(2, Math.floor(hits / 3));
   const playing = stage === "playing";
   const unlocked = stage === "unlocked";
@@ -115,8 +119,13 @@ export function FrequencyTuner() {
       previous = now;
       animationTime.current += delta;
       if (playing && orbit.current) {
-        pulse.current.turns += delta / periods[ring];
-        orbit.current.style.transform = `rotate(${pulse.current.turns}turn)`;
+        const clock = pulse.current;
+        clock.turns += clock.direction * delta / periods[ring];
+        // After the late window, judge the next pass in the current direction.
+        if ((clock.turns - clock.target) * clock.direction > .25) {
+          clock.target += clock.direction;
+        }
+        orbit.current.style.transform = `rotate(${clock.turns}turn)`;
       }
       if (now - lastDraw >= 1000 / 30) {
         draw();
@@ -170,21 +179,34 @@ export function FrequencyTuner() {
 
   function tap() {
     if (stage === "idle") {
-      pulse.current = { turns: .25, lastHit: -1 };
+      pulse.current = { ...initialPulse };
       setStage("playing");
       return;
     }
     if (!playing) return;
     const clock = pulse.current;
-    const beat = Math.round(clock.turns);
+    let points = 100;
+    let verdict = "¡Perfecto!";
     if (!reduced) {
-      if (clock.lastHit === beat) return;
-      const distance = clock.turns - beat;
-      if (Math.abs(distance) > .11) {
-        setFeedback(distance < 0 ? "Muy pronto" : "Muy tarde");
+      const offset = (clock.turns - clock.target) * clock.direction;
+      const distance = Math.abs(offset);
+      // Ignore a second tap while leaving the arc we just scored.
+      if (hits && offset < -.85) return;
+      if (distance > arcHalfWidth) {
+        setFeedback(offset < 0 ? "Muy temprano +0" : "Muy tarde +0");
         return;
       }
-      clock.lastHit = beat;
+      if (distance > .075) {
+        points = 30;
+        verdict = "¡Casi!";
+      } else if (distance > perfectHalfWidth) {
+        points = 60;
+        verdict = "¡Bien!";
+      }
+      clock.direction *= -1;
+      clock.target += clock.direction;
+    } else {
+      verdict = "¡Acierto!";
     }
     if (sound && audio.current) {
       chime(audio.current, notes[hits]);
@@ -195,7 +217,8 @@ export function FrequencyTuner() {
     }
     const next = hits + 1;
     setHits(next);
-    setFeedback(next % 3 === 0 ? "¡Sincronizado!" : "¡A tiempo!");
+    setScore(total => total + points);
+    setFeedback(`${verdict} +${points}`);
     if (next === 9) setStage("tuned");
   }
 
@@ -215,7 +238,7 @@ export function FrequencyTuner() {
             <>
               <p className={styles.help} id="frequency-help">
                 {reduced ? "Pulsa tres veces por anillo, a tu ritmo." :
-                  "Pulsa cuando el punto blanco cruce el arco lima. Consigue tres aciertos por anillo."}
+                  "Pulsa en el centro del arco lima para sumar más puntos. Cada acierto invierte el giro."}
               </p>
               <div className={styles.progress} aria-hidden="true">
                 {periods.map((_, index) => (
@@ -224,9 +247,11 @@ export function FrequencyTuner() {
                   </span>
                 ))}
               </div>
-              <p className={styles.status} role="status">
-                Anillo {ring + 1} de 3 · {hits % 3}/3 {feedback && <strong>{feedback}</strong>}
-              </p>
+              <div className={styles.status} role="status">
+                <span>Anillo {ring + 1} de 3 · {hits % 3}/3</span>
+                <b>{score} pts</b>
+                <strong data-miss={feedback.endsWith("+0")}>{feedback}</strong>
+              </div>
               <div className={styles.actions}>
                 <button type="button" className={styles.play} onClick={tap} aria-describedby="frequency-help" onKeyDown={tapOnKey}>
                   {playing ? "Pulsar" : "Sintonizar"}
@@ -238,7 +263,8 @@ export function FrequencyTuner() {
               </div>
             </>
           )}
-          {stage === "tuned" && <p className={styles.success} role="status"><Check size={18} /> Señal sintonizada</p>}
+          {stage === "tuned" && <p className={styles.success} role="status"><Check size={18} /> {feedback} · {score} pts</p>}
+          {unlocked && hits === 9 && <p className={styles.total}>Señal sintonizada · {score} de 900 puntos</p>}
         </div>
         {!unlocked && (
           <button className={styles.disc} type="button" tabIndex={-1} disabled={stage === "tuned"}
@@ -249,7 +275,10 @@ export function FrequencyTuner() {
               <span className={styles.hub}><BrandMark /></span>
               {stage !== "tuned" && (
                 <span className={styles.track} style={{ width: ["77.59%", "57.76%", "37.93%"][ring] }}>
-                  <span className={styles.target} />
+                  <span className={styles.target} style={{
+                    "--arc": `${arcHalfWidth}turn`,
+                    "--perfect": `${perfectHalfWidth}turn`,
+                  } as CSSProperties} />
                   <span ref={orbit} className={styles.orbit} />
                 </span>
               )}
